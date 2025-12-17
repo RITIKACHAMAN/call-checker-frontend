@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📞 Call Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+    h2 { margin-bottom: 20px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:active { background-color: #0056b3; }
+    #result { margin-top: 20px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📞 Call Checker</h2>
+  <input type="tel" id="numberInput" placeholder="Enter phone number">
+  <button onclick="checkNumber()">Check</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function checkNumber() {
+  const num = document.getElementById("numberInput").value.trim();
+  const result = document.getElementById("result");
+
+  if(num === "") {
+    result.innerText = "Please enter a number";
+    result.style.color = "red";
+    return;
+  }
+
+  // ✅ YOUR RENDER BACKEND URL
+  const apiUrl = "https://call-checker-backend.onrender.com/check?number=" + num;
+
+  fetch(apiUrl)
+    .then(res => res.json())
+    .then(data => {
+      const status = data.status.toLowerCase();
+      if(status === "yes") {
+        result.innerText = "✔ You can CALL";
+        result.style.color = "green";
+      } else if(status === "no") {
+        result.innerText = "✖ Do NOT call";
+        result.style.color = "red";
+      } else {
+        result.innerText = "Number not found";
+        result.style.color = "black";
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      result.innerText = "Error connecting to backend";
+      result.style.color = "red";
+    });
+}
+</script>
+
+</body>
+</html>
